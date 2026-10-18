@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | FITSYSTEM'">FITSYSTEM</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="nav(active)" class="topbar">
+    <a class="brand" th:href="@{/}">FIT<span>SYSTEM</span></a>
+    <div class="links">
+        <a th:href="@{/}" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+        <a th:href="@{/members}" th:classappend="${active == 'members'} ? 'active'">Members</a>
+        <a th:href="@{/plans}" th:classappend="${active == 'plans'} ? 'active'">Plans</a>
+        <a th:href="@{/renewals}" th:classappend="${active == 'renewals'} ? 'active'">Renewals</a>
+        <a th:href="@{/trainers}" th:classappend="${active == 'trainers'} ? 'active'">Trainers</a>
+        <a th:href="@{/payments}" th:classappend="${active == 'payments'} ? 'active'">Payments</a>
+        <a th:href="@{/classes}" th:classappend="${active == 'classes'} ? 'active'">Classes</a>
+    </div>
+    <div class="who">
+        <a th:href="@{/logout}">Log out</a>
+    </div>
+</nav>
+
+<div th:fragment="flash">
+    <div class="alert" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+</div>
+
+</body>
+</html>
