@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Class form')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('classes')}"></nav>
+<main class="container">
+    <div class="page-head"><h1 th:text="${fitnessClass == null} ? 'Schedule class' : 'Update class'">Schedule class</h1></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="card narrow">
+        <form th:action="@{/classes/save}" method="post" class="form-grid">
+            <input type="hidden" name="id" th:value="${fitnessClass?.id}">
+            <label class="full">Class name
+                <input type="text" name="name" required th:value="${fitnessClass?.name}">
+            </label>
+            <label>Class type
+                <select name="type" id="classType">
+                    <option value="GROUP" th:selected="${fitnessClass?.classType == 'GROUP'}">Group class</option>
+                    <option value="PERSONAL" th:selected="${fitnessClass?.classType == 'PERSONAL'}">Personal session (1 place)</option>
+                </select>
+            </label>
+            <label>Trainer
+                <select name="trainerId" required>
+                    <option th:each="t : ${trainers}" th:value="${t.id}" th:text="${t.name + ' - ' + t.specialization}"
+                            th:selected="${fitnessClass?.trainerId == t.id}">Trainer</option>
+                </select>
+            </label>
+            <label>Day
+                <select name="day" required>
+                    <option th:each="d : ${days}" th:value="${d}" th:text="${d}" th:selected="${fitnessClass?.day == d}">Monday</option>
+                </select>
+            </label>
+            <label>Start time
+                <input type="time" name="startTime" required th:value="${fitnessClass?.startTime}">
+            </label>
+            <label>Duration (minutes)
+                <input type="number" name="duration" min="15" step="5" required th:value="${fitnessClass != null} ? ${fitnessClass.durationMinutes} : 60">
+            </label>
+            <label class="only-group">Places available
+                <input type="number" name="capacity" min="1" th:value="${fitnessClass != null} ? ${fitnessClass.capacity} : 15">
+            </label>
+            <div class="form-actions">
+                <button class="btn" type="submit" th:text="${fitnessClass == null} ? 'Schedule class' : 'Save changes'">Save</button>
+                <a class="btn btn-outline" th:href="@{/classes}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
