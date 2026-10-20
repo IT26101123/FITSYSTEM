@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Members by last renewal')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('renewals')}"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Members by last renewal date</h1>
+        <a class="btn btn-outline" th:href="@{/renewals}">Back to renewals</a>
+    </div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="card">
+        <div class="toolbar">
+            <a class="btn" th:classappend="${order == 'oldest'} ? '' : 'btn-outline'" th:href="@{/renewals/members(order='oldest')}">Oldest first</a>
+            <a class="btn" th:classappend="${order == 'newest'} ? '' : 'btn-outline'" th:href="@{/renewals/members(order='newest')}">Newest first</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>#</th><th>ID</th><th>Name</th><th>Plan</th><th>Last renewal</th><th>Expires</th></tr></thead>
+                <tbody>
+                <tr th:each="m, stat : ${members}">
+                    <td th:text="${stat.count}">1</td>
+                    <td th:text="${m.id}">M001</td>
+                    <td th:text="${m.name}">Name</td>
+                    <td th:text="${planNames.get(m.planId) ?: '-'}">Plan</td>
+                    <td th:text="${m.lastRenewalDate}">2026-01-01</td>
+                    <td th:text="${m.expiryDate}">2026-02-01</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(members)}"><td class="empty" colspan="6">No members yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
