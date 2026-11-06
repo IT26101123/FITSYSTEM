@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Membership plans')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('plans')}"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Membership plans</h1>
+        <div class="head-actions">
+            <a class="btn" th:href="@{/plans/new}">Create plan</a>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card">
+        <form class="toolbar" th:action="@{/plans}" method="get">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by ID, name or description">
+            <button class="btn" type="submit">Search</button>
+            <a class="btn btn-outline" th:href="@{/plans}">Reset</a>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Duration</th><th>Listed price</th><th>You pay</th><th>Description</th><th>Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${plans}">
+                    <td th:text="${p.id}">PL001</td>
+                    <td th:text="${p.name}">Name</td>
+                    <td><span class="badge" th:classappend="${p.planType == 'ANNUAL'} ? 'badge-blue' : 'badge-outline'" th:text="${p.planType}">MONTHLY</span></td>
+                    <td th:text="${p.durationMonths + ' months'}">1 months</td>
+                    <td th:text="${'LKR ' + #numbers.formatDecimal(p.price, 1, 'COMMA', 2, 'POINT')}">LKR 0</td>
+                    <td th:text="${'LKR ' + #numbers.formatDecimal(p.effectivePrice, 1, 'COMMA', 2, 'POINT')}">LKR 0</td>
+                    <td th:text="${p.description}">Description</td>
+                    <td class="actions">
+                        <a class="btn btn-sm" th:href="@{/plans/edit/{id}(id=${p.id})}">Edit</a>
+                        <form th:action="@{/plans/delete/{id}(id=${p.id})}" method="post" data-confirm="Delete this plan?">
+                            <button class="btn btn-sm btn-dark" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(plans)}"><td class="empty" colspan="8">No plans found. Create a plan so members can join.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
