@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trainer form')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('trainers')}"></nav>
+<main class="container">
+    <div class="page-head"><h1 th:text="${trainer == null} ? 'Add trainer' : 'Update trainer'">Add trainer</h1></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="card narrow">
+        <form th:action="@{/trainers/save}" method="post" class="form-grid">
+            <input type="hidden" name="id" th:value="${trainer?.id}">
+            <label class="full">Full name
+                <input type="text" name="name" required th:value="${trainer?.name}">
+            </label>
+            <label>Phone
+                <input type="text" name="phone" required pattern="[0-9]{10}" title="10 digits" th:value="${trainer?.phone}">
+            </label>
+            <label>Email
+                <input type="email" name="email" required th:value="${trainer?.email}">
+            </label>
+            <label>Specialization
+                <input type="text" name="specialization" required th:value="${trainer?.specialization}">
+            </label>
+            <label>Employment type
+                <select name="type" id="trainerType">
+                    <option value="FULL_TIME" th:selected="${trainer?.trainerType == 'FULL_TIME'}">Full-time (monthly salary)</option>
+                    <option value="PART_TIME" th:selected="${trainer?.trainerType == 'PART_TIME'}">Part-time (hourly rate)</option>
+                </select>
+            </label>
+            <label>
+                <span class="only-full">Monthly salary (LKR)</span>
+                <span class="only-part">Hourly rate (LKR)</span>
+                <input type="number" name="rate" min="1" step="0.01" required th:value="${trainer?.rate}">
+            </label>
+            <label class="only-part">Hours per month
+                <input type="number" name="hours" min="0" th:value="${trainer != null} ? ${trainer.hours} : 0">
+            </label>
+            <div class="form-actions">
+                <button class="btn" type="submit" th:text="${trainer == null} ? 'Add trainer' : 'Save changes'">Save</button>
+                <a class="btn btn-outline" th:href="@{/trainers}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
