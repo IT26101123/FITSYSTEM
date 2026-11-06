@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Bill form')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('payments')}"></nav>
+<main class="container">
+    <div class="page-head"><h1 th:text="${payment == null} ? 'Create bill' : 'Update payment'">Create bill</h1></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="card narrow">
+        <form th:action="@{/payments/save}" method="post" class="form-grid">
+            <input type="hidden" name="id" th:value="${payment?.id}">
+
+            <th:block th:if="${payment == null}">
+                <label>Member
+                    <select name="memberId" required>
+                        <option th:each="m : ${members}" th:value="${m.id}"
+                                th:text="${m.id + ' - ' + m.name + ' (' + m.memberType + ')'}">Member</option>
+                    </select>
+                </label>
+                <label>Plan
+                    <select name="planId" required>
+                        <option th:each="p : ${plans}" th:value="${p.id}"
+                                th:text="${p.name + ' - LKR ' + #numbers.formatDecimal(p.effectivePrice, 1, 'COMMA', 2, 'POINT')}">Plan</option>
+                    </select>
+                </label>
+            </th:block>
+            <div class="full" th:if="${payment != null}">
+                <p><b>Member:</b> <span th:text="${memberNames.get(payment.memberId) ?: payment.memberId}">Member</span>
+                   &nbsp;|&nbsp; <b>Plan:</b> <span th:text="${planNames.get(payment.planId) ?: payment.planId}">Plan</span></p>
+            </div>
+
+            <label>Payment method
+                <select name="method">
+                    <option value="CASH" th:selected="${payment?.method == 'CASH'}">Cash</option>
+                    <option value="CARD" th:selected="${payment?.method == 'CARD'}">Card (2.5% fee added)</option>
+                </select>
+            </label>
+            <label class="full">Bill amount (LKR)
+                <input type="number" name="amount" min="1" step="0.01" th:value="${payment?.amount}"
+                       th:required="${payment != null}">
+                <span class="hint" th:if="${payment == null}">Leave empty to bill the plan price minus the member's discount. Creating a bill also renews the member's membership with this plan.</span>
+            </label>
+            <div class="form-actions">
+                <button class="btn" type="submit" th:text="${payment == null} ? 'Create bill' : 'Save changes'">Save</button>
+                <a class="btn btn-outline" th:href="@{/payments}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Payments')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('payments')}"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Payment and billing</h1>
+        <a class="btn" th:href="@{/payments/new}">Create bill</a>
+    </div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card">
+        <form class="toolbar" th:action="@{/payments}" method="get">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by payment ID, member ID or member name">
+            <button class="btn" type="submit">Search</button>
+            <a class="btn btn-outline" th:href="@{/payments}">Reset</a>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Member</th><th>Plan</th><th>Method</th><th>Bill</th><th>Total to pay</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${payments}">
+                    <td th:text="${p.id}">P001</td>
+                    <td th:text="${memberNames.get(p.memberId) ?: p.memberId}">Member</td>
+                    <td th:text="${planNames.get(p.planId) ?: p.planId}">Plan</td>
+                    <td th:text="${p.method}">CASH</td>
+                    <td th:text="${#numbers.formatDecimal(p.amount, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                    <td th:text="${#numbers.formatDecimal(p.calculateTotal(), 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                    <td th:text="${p.date}">2026-01-01</td>
+                    <td class="actions">
+                        <a class="btn btn-sm" th:href="@{/payments/edit/{id}(id=${p.id})}">Edit</a>
+                        <form th:action="@{/payments/delete/{id}(id=${p.id})}" method="post" data-confirm="Delete this payment record?">
+                            <button class="btn btn-sm btn-dark" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(payments)}"><td class="empty" colspan="8">No payments found. Create a bill to record the first one.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
