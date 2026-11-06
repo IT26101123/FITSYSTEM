@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Member form')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('members')}"></nav>
+<main class="container">
+    <div class="page-head"><h1 th:text="${member == null} ? 'Register member' : 'Update member'">Register member</h1></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card narrow">
+        <form th:action="@{/members/save}" method="post" class="form-grid">
+            <input type="hidden" name="id" th:value="${member?.id}">
+            <label class="full">Full name
+                <input type="text" name="name" required th:value="${member?.name}">
+            </label>
+            <label>Phone
+                <input type="text" name="phone" required pattern="[0-9]{10}" title="10 digits" th:value="${member?.phone}">
+                <span class="hint">10 digits, for example 0771234567</span>
+            </label>
+            <label>Member type
+                <select name="type">
+                    <option value="REGULAR" th:selected="${member?.memberType == 'REGULAR'}">Regular: gym floor access</option>
+                    <option value="PREMIUM" th:selected="${member?.memberType == 'PREMIUM'}">Premium: classes, trainers, 10% off bills</option>
+                </select>
+            </label>
+            <label>Membership plan
+                <select name="planId" required>
+                    <option th:each="p : ${plans}" th:value="${p.id}"
+                            th:text="${p.name + ' (' + p.durationMonths + ' months)'}"
+                            th:selected="${member?.planId == p.id}">Plan</option>
+                </select>
+            </label>
+            <div class="form-actions">
+                <button class="btn" type="submit" th:text="${member == null} ? 'Register member' : 'Save changes'">Save</button>
+                <a class="btn btn-outline" th:href="@{/members}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
