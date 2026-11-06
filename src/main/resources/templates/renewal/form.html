@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Renewal form')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('renewals')}"></nav>
+<main class="container">
+    <div class="page-head"><h1 th:text="${renewal == null} ? 'Add renewal' : 'Edit renewal'">Add renewal</h1></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card narrow">
+        <form th:action="@{/renewals/save}" method="post" class="form-grid">
+            <input type="hidden" name="id" th:value="${renewal?.id}">
+
+            <label class="full" th:if="${renewal == null}">Member
+                <select name="memberId" required>
+                    <option th:each="m : ${members}" th:value="${m.id}"
+                            th:text="${m.id + ' - ' + m.name}"
+                            th:selected="${m.id == selectedMemberId}">Member</option>
+                </select>
+            </label>
+            <div class="full" th:if="${renewal != null}">
+                <input type="hidden" name="memberId" th:value="${renewal.memberId}">
+                <p><b>Member:</b> <span th:text="${memberNames.get(renewal.memberId) ?: renewal.memberId}">Member</span></p>
+            </div>
+
+            <label class="full">Plan to renew with
+                <select name="planId" required>
+                    <option th:each="p : ${plans}" th:value="${p.id}"
+                            th:text="${p.name + ' (' + p.durationMonths + ' months)'}"
+                            th:selected="${renewal?.planId == p.id}">Plan</option>
+                </select>
+            </label>
+            <div class="form-actions">
+                <button class="btn" type="submit" th:text="${renewal == null} ? 'Add renewal' : 'Save changes'">Save</button>
+                <a class="btn btn-outline" th:href="@{/renewals}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
