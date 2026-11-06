@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Class schedule')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav('classes')}"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Class schedule</h1>
+        <div class="head-actions">
+            <a class="btn" th:href="@{/classes/new}">Schedule class</a>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="card">
+        <form class="toolbar" th:action="@{/classes}" method="get">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by class, day or trainer">
+            <button class="btn" type="submit">Search</button>
+            <a class="btn btn-outline" th:href="@{/classes}">Reset</a>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Class</th><th>Type</th><th>Trainer</th><th>Day</th><th>Start</th><th>Minutes</th><th>Places</th><th>Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${classes}">
+                    <td th:text="${c.id}">C001</td>
+                    <td th:text="${c.name}">Class</td>
+                    <td><span class="badge" th:classappend="${c.classType == 'GROUP'} ? 'badge-outline' : 'badge-blue'" th:text="${c.classType == 'GROUP'} ? 'Group' : 'Personal'">Group</span></td>
+                    <td th:text="${trainerNames.get(c.trainerId) ?: c.trainerId}">Trainer</td>
+                    <td th:text="${c.day}">Monday</td>
+                    <td th:text="${c.startTime}">06:30</td>
+                    <td th:text="${c.durationMinutes}">60</td>
+                    <td th:text="${c.capacity}">20</td>
+                    <td class="actions">
+                        <a class="btn btn-sm" th:href="@{/classes/edit/{id}(id=${c.id})}">Edit</a>
+                        <form th:action="@{/classes/delete/{id}(id=${c.id})}" method="post" data-confirm="Delete this class?">
+                            <button class="btn btn-sm btn-dark" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(classes)}"><td class="empty" colspan="9">No classes scheduled yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
