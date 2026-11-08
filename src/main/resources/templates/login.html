@@ -8,6 +8,7 @@
         <p>Fitness Center Membership System</p>
     </div>
     <form th:action="@{/login}" method="post" class="login-body">
+        <div class="alert" th:if="${message}" th:text="${message}"></div>
         <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
         <label>Username
             <input type="text" name="username" required autofocus autocomplete="username">
@@ -16,6 +17,7 @@
             <input type="password" name="password" required autocomplete="current-password">
         </label>
         <button class="btn btn-block" type="submit">Log in</button>
+        <p class="hint" style="text-align:center">New member? <a th:href="@{/register}">Register here</a></p>
     </form>
 </div>
 </body>
