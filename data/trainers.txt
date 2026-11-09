@@ -1,0 +1,20 @@
+FULL_TIME|T001|Yohan Seth|0701258963|yohan@gmail.com|Yoga|1000.0|0
+PART_TIME|T002|Lalitha Epaarachchi|0778963214|lalithe@yahoo.com|Cardio|750.0|20
+FULL_TIME|T003|Nuwan Rathnayake|0712468013|nuwan.r@gmail.com|Zumba|95000.0|0
+PART_TIME|T004|Dilrukshi Peiris|0753579124|dilrukshi.p@gmail.com|Pilates|2000.0|30
+FULL_TIME|T005|Mahesh Gamage|0764680235|mahesh.g@yahoo.com|Strength Training|110000.0|0
+PART_TIME|T006|Shanika Abeysekara|0705791346|shanika.a@gmail.com|Aerobics|1800.0|40
+FULL_TIME|T007|Chathura Samarasinghe|0776802457|chathura.s@gmail.com|Boxing|105000.0|0
+PART_TIME|T008|Ayesha Mendis|0717913568|ayesha.m@gmail.com|Stretching|1500.0|24
+FULL_TIME|T009|Kasun Wijesekara|0758024679|kasun.w@yahoo.com|CrossFit|120000.0|0
+PART_TIME|T010|Ishara Dias|0769135780|ishara.d@gmail.com|Spinning|2200.0|36
+FULL_TIME|T011|Roshan Kumara|0700246891|roshan.k@gmail.com|HIIT|100000.0|0
+PART_TIME|T012|Menaka Jayawardena|0771357902|menaka.j@gmail.com|Yoga|1900.0|28
+FULL_TIME|T013|Lakmal Senanayake|0782468013|lakmal.s@gmail.com|Weight Loss|98000.0|0
+PART_TIME|T014|Buddhika Hettiarachchi|0713579124|buddhika.h@yahoo.com|Cardio|1700.0|32
+FULL_TIME|T015|Piumi Ranasinghe|0754680235|piumi.r@gmail.com|Pilates|92000.0|0
+PART_TIME|T016|Gayan Munasinghe|0765791346|gayan.m@gmail.com|Bodybuilding|2500.0|44
+FULL_TIME|T017|Thilini Jayasooriya|0706802457|thilini.j@gmail.com|Zumba|90000.0|0
+PART_TIME|T018|Sampath Ekanayake|0777913568|sampath.e@gmail.com|Functional Training|2100.0|26
+FULL_TIME|T019|Anoma Fonseka|0718024679|anoma.f@yahoo.com|Yoga|96000.0|0
+PART_TIME|T020|Harsha Vithanage|0759135780|harsha.v@gmail.com|Nutrition Coaching|1600.0|20

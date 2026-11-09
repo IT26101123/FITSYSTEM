@@ -1,0 +1,20 @@
+GROUP|C001|Yoga Class|T001|Monday|17:00|60|10
+PERSONAL|C002|Cardio Class|T002|Thursday|16:00|60|1
+GROUP|C003|Zumba Party|T003|Tuesday|18:00|60|25
+GROUP|C004|Pilates Core|T004|Wednesday|07:00|45|15
+PERSONAL|C005|Strength Session|T005|Monday|06:30|60|1
+GROUP|C006|Aerobics Blast|T006|Friday|17:30|45|20
+GROUP|C007|Boxing Basics|T007|Saturday|09:00|60|12
+GROUP|C008|Stretch and Relax|T008|Sunday|08:00|45|20
+GROUP|C009|CrossFit Challenge|T009|Tuesday|06:00|60|14
+GROUP|C010|Spin Cycle|T010|Thursday|18:30|45|18
+GROUP|C011|HIIT Burn|T011|Wednesday|17:00|40|16
+GROUP|C012|Sunrise Yoga|T012|Saturday|06:30|60|15
+PERSONAL|C013|Weight Loss Coaching|T013|Friday|16:00|60|1
+GROUP|C014|Cardio Mix|T014|Monday|18:00|50|20
+GROUP|C015|Mat Pilates|T015|Thursday|07:30|45|12
+PERSONAL|C016|Bodybuilding Session|T016|Tuesday|19:00|60|1
+GROUP|C017|Zumba Fusion|T017|Saturday|17:00|60|25
+PERSONAL|C018|Functional Training|T018|Wednesday|16:30|45|1
+GROUP|C019|Evening Yoga|T019|Sunday|17:30|60|15
+PERSONAL|C020|Diet Planning Session|T020|Monday|15:00|30|1
