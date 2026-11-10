@@ -1,5 +1,7 @@
 package com.fitness.auth;
 
+import com.fitness.member.Member;
+import com.fitness.member.MemberService;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +14,11 @@ import java.util.Optional;
 @Service
 public class AuthService {
     private final AdminRepository repository;
+    private final MemberService memberService;
 
-    public AuthService(AdminRepository repository) {
+    public AuthService(AdminRepository repository, MemberService memberService) {
         this.repository = repository;
+        this.memberService = memberService;
     }
 
     @PostConstruct
@@ -27,6 +31,11 @@ public class AuthService {
     public Optional<Admin> authenticate(String username, String password) {
         return repository.findByUsername(username.trim())
                 .filter(admin -> admin.getPasswordHash().equals(hash(password)));
+    }
+
+    public Optional<Member> authenticateMember(String memberId, String phone) {
+        return memberService.findById(memberId.trim().toUpperCase())
+                .filter(member -> member.getPhone().equals(phone.trim()));
     }
 
     private static String hash(String password) {

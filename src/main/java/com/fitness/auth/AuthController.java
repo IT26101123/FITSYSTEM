@@ -27,7 +27,13 @@ public class AuthController {
 
     @GetMapping("/login")
     public String loginPage(HttpSession session) {
-        return session.getAttribute("adminName") != null ? "redirect:/" : "login";
+        if (session.getAttribute("adminName") != null) {
+            return "redirect:/";
+        }
+        if (session.getAttribute("memberId") != null) {
+            return "redirect:/my";
+        }
+        return "login";
     }
 
     @PostMapping("/login")
@@ -38,7 +44,12 @@ public class AuthController {
             session.setAttribute("adminName", admin.get().getName());
             return "redirect:/";
         }
-        model.addAttribute("error", "Wrong username or password. Check both and try again.");
+        Optional<Member> member = authService.authenticateMember(username, password);
+        if (member.isPresent()) {
+            session.setAttribute("memberId", member.get().getId());
+            return "redirect:/my";
+        }
+        model.addAttribute("error", "Wrong login details. Admins use a username and password, members use the Member ID and phone number.");
         return "login";
     }
 
@@ -54,7 +65,7 @@ public class AuthController {
         try {
             Member member = memberService.create("REGULAR", name, phone, planId);
             ra.addFlashAttribute("message", "Registration complete. Your member ID is " + member.getId()
-                    + ". The gym admin can now see your account.");
+                    + ". Log in with your member ID and phone number.");
             return "redirect:/login";
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());

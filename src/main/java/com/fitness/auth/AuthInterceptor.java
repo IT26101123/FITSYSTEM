@@ -15,6 +15,14 @@ public class AuthInterceptor implements HandlerInterceptor {
         if (session != null && session.getAttribute("adminName") != null) {
             return true;
         }
+        if (session != null && session.getAttribute("memberId") != null) {
+            String path = request.getRequestURI().substring(request.getContextPath().length());
+            if (path.equals("/my") || path.equals("/logout")) {
+                return true;
+            }
+            response.sendRedirect(request.getContextPath() + "/my");
+            return false;
+        }
         response.sendRedirect(request.getContextPath() + "/login");
         return false;
     }
